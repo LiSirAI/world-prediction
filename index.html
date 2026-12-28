@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="WorldScope AI 2.0 全球事件与风险分析平台">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>WorldScope AI 2.0</title>
+<style>
+:root{--bg:#07111f;--panel:#101d2e;--panel2:#14243a;--line:#263951;--text:#edf4ff;--muted:#91a5bd;--cyan:#51d5e8;--blue:#659cff;--green:#49d6a0;--yellow:#f4c66a;--red:#ff7786;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#163052 0%,var(--bg) 55%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Noto Sans CJK SC",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.wrap{max-width:920px;margin:auto;padding:0 15px}
+header{position:sticky;top:0;z-index:10;background:#08111feF;backdrop-filter:blur(16px);border-bottom:1px solid #263951;padding:calc(10px + env(safe-area-inset-top)) 15px 10px}
+.top{max-width:920px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#36c7dc,#537cfb);display:grid;place-items:center;font-size:21px;font-weight:800;color:#061323;box-shadow:0 5px 22px #36c7dc33}.brand b{font-size:16px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.status{font-size:11px;color:var(--green);border:1px solid #49d6a055;border-radius:30px;padding:6px 9px;white-space:nowrap}
+main{padding-top:17px}.hero{padding:20px 18px;border:1px solid #31516b;border-radius:22px;background:linear-gradient(130deg,#142c47dd,#102036dd);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;border:1px solid #58cbe522;right:-60px;top:-75px;box-shadow:0 0 0 22px #58cbe208,0 0 0 45px #58cbe205}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--cyan);font-weight:700}.hero h1{font-size:23px;margin:9px 0 7px}.hero p{color:#b4c6da;font-size:13px;line-height:1.65;margin:0;max-width:540px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid #42617d;background:#1a304a;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:650}.btn.primary{background:linear-gradient(110deg,#3bc9d9,#658dff);color:#071322;border:0}.btn:active,.nav button:active{transform:scale(.97)}
+.demo-note{margin:13px 0;padding:10px 12px;border:1px solid #9a783b66;background:#6c4b171c;border-radius:12px;color:#e8c984;font-size:11px;line-height:1.55}
+.section{margin-top:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:8px;margin-bottom:11px}.section h2{font-size:16px;margin:0}.sub{color:var(--muted);font-size:11px;margin-top:4px}.range{display:flex;gap:5px}.range button{font-size:11px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#0d1a2a;color:var(--muted)}.range button.active{background:#1b3c58;color:var(--cyan);border-color:#3a8da4}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,#14243a,#0e1b2c);border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-width:0}.metric-label{color:var(--muted);font-size:11px}.metric{font-size:27px;font-weight:750;margin:8px 0 3px;letter-spacing:-.7px}.metric small{font-size:11px;color:var(--muted);font-weight:500}.trend{font-size:11px;color:var(--yellow)}.bar{height:5px;background:#25384d;border-radius:9px;overflow:hidden;margin-top:11px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#35c6d9,#6b91ff)}
+.event{display:flex;gap:11px;align-items:flex-start}.event-mark{width:34px;height:34px;border-radius:11px;background:#263a54;display:grid;place-items:center;flex:none}.event h3{font-size:13px;margin:1px 0 5px}.event p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}.prob{margin-left:auto;font-size:17px;font-weight:750;white-space:nowrap}.prob span{display:block;font-size:9px;color:var(--muted);text-align:right;font-weight:500}.list{display:grid;gap:9px}.rowcard{background:#101f31;border:1px solid var(--line);border-radius:15px;padding:13px}.rowtop{display:flex;align-items:center;gap:9px}.tag{font-size:10px;border-radius:20px;padding:4px 7px;background:#243b52;color:#a9c7e4}.tag.high{background:#63323b55;color:#ff9eaa}.tag.mid{background:#6c542b55;color:#f3d18c}.rowcard h3{font-size:13px;margin:0}.rowcard p{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.tabs{display:none}.view{display:none}.view.active{display:block}.bottom{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#091421f5;backdrop-filter:blur(18px);border-top:1px solid #263951;padding:8px 7px calc(8px + env(safe-area-inset-bottom))}.nav{max-width:650px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.nav button{background:transparent;border:0;border-radius:12px;padding:7px 2px;color:#8298b2;font-size:10px;display:grid;gap:4px;justify-items:center}.nav button span{font-size:18px}.nav button.active{color:var(--cyan);background:#173047}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.field{width:100%;background:#0b1929;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px}.field.small{width:auto;min-width:110px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}.country-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.country{padding:12px;background:#112238;border:1px solid var(--line);border-radius:13px}.country b{font-size:12px}.country small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.country strong{float:right;color:var(--yellow);font-size:12px}
+.chain{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px}.chain span{padding:8px 9px;background:#1b3048;border:1px solid #304a65;border-radius:9px}.chain em{color:var(--cyan);font-style:normal}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}.foot{color:#71869e;font-size:10px;line-height:1.6;text-align:center;margin:25px 0 8px}
+.modal{position:fixed;inset:0;background:#0009;z-index:40;display:none;align-items:end;justify-content:center;padding:12px}.modal.show{display:flex}.modalbox{width:min(100%,560px);max-height:85vh;overflow:auto;background:#112238;border:1px solid #35516b;border-radius:20px;padding:18px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modalhead b{font-size:15px}.close{background:#263b53;border:0;border-radius:9px;padding:7px 10px}.notice{font-size:11px;line-height:1.7;color:var(--muted)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.country-grid{grid-template-columns:repeat(3,1fr)}.bottom{position:sticky;top:65px;bottom:auto;border:1px solid var(--line);border-radius:15px;margin:15px auto 0;max-width:920px}.nav button{display:flex;justify-content:center;align-items:center;gap:7px}.nav button span{font-size:15px}.wrap{padding:0 22px}}
+@media(max-width:360px){.hero h1{font-size:20px}.metric{font-size:23px}.range button{padding:6px 7px}.brand b{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><div class="logo">W</div><div><b>WorldScope AI 2.0</b><small>GLOBAL EVENT INTELLIGENCE</small></div></div>
+  <div class="status">● 演示环境</div>
+</div></header>
+<div class="wrap"><main>
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="eyebrow">WORLD RISK INTELLIGENCE</div>
+    <h1>洞察全球变化，理解未来风险</h1>
+    <p>追踪全球重大事件，分析政治、经济与资本市场之间的潜在传导关系。以证据、情景和概率框架辅助判断。</p>
+    <div class="hero-actions"><button class="btn primary" onclick="switchView('events')">查看事件预测 →</button><button class="btn" onclick="openModal('about')">平台说明</button></div>
+  </div>
+  <div class="demo-note">演示版本提示：本页面的概率、指数、事件与市场数值均为虚构示例，用于展示界面和交互，不代表真实世界预测或投资建议。当前尚未连接实时数据与 AI 模型。</div>
+  <div class="section">
+    <div class="section-head"><div><h2>全球风险概览</h2><div class="sub">模拟指标 · 非实时数据</div></div><div class="range" id="range"><button class="active" data-days="30">30天</button><button data-days="90">90天</button><button data-days="180">180天</button><button data-days="365">365天</button></div></div>
+    <div class="grid">
+      <div class="card"><div class="metric-label">全球风险指数</div><div class="metric" id="riskMetric">64.8<small>/100</small></div><div class="trend">示例：中高关注</div><div class="bar"><i style="width:65%"></i></div></div>
+      <div class="card"><div class="metric-label">重点观察事件</div><div class="metric">12<small> 项</small></div><div class="trend">示例数据集</div><div class="bar"><i style="width:58%"></i></div></div>
+      <div class="card"><div class="metric-label">区域风险热点</div><div class="metric">4<small> 个</small></div><div class="trend">示例：需持续观察</div><div class="bar"><i style="width:46%"></i></div></div>
+      <div class="card"><div class="metric-label">预测记录</div><div class="metric">28<small> 条</small></div><div class="trend">演示记录，不是回测</div><div class="bar"><i style="width:72%"></i></div></div>
+    </div>
+  </div>
+  <div class="section"><div class="section-head"><div><h2>重点事件观察</h2><div class="sub">示例事件与虚构概率</div></div><button class="btn" onclick="switchView('events')">全部事件</button></div><div class="list" id="homeEvents"></div></div>
+  <div class="section"><div class="section-head"><div><h2>市场传导示例</h2><div class="sub">事件可能影响市场的分析框架</div></div></div><div class="card"><div class="chain"><span>地缘政治变化</span><em>→</em><span>能源供应预期</span><em>→</em><span>通胀预期</span><em>→</em><span>债券与汇率</span></div><p class="notice">以上为机制示意，不是当前市场判断。真实分析需结合时间戳、来源和实时数据。</p></div></div>
+</section>
+<section class="view" id="view-events">
+  <div class="section-head"><div><h2>全球事件预测</h2><div class="sub">按主题筛选示例事件</div></div></div>
+  <div class="toolbar"><input id="eventSearch" class="field" placeholder="搜索事件、地区或关键词…" oninput="renderEvents()"><select id="eventCategory" class="field small" onchange="renderEvents()"><option value="全部">全部主题</option><option>地缘政治</option><option>宏观经济</option><option>能源</option><option>科技</option></select></div>
+  <div class="list" id="allEvents"></div>
+  <div class="demo-note">事件标题与概率均为演示样例。正式版将显示预测更新时间、来源证据、定义标准、概率区间及模型版本。</div>
+</section>
+<section class="view" id="view-countries">
+  <div class="section-head"><div><h2>国家与地区档案</h2><div class="sub">风险维度示例 · 非国家评级</div></div></div>
+  <input id="countrySearch" class="field" placeholder="搜索国家或地区…" oninput="renderCountries()" style="margin-bottom:12px">
+  <div class="country-grid" id="countryGrid"></div>
+  <div class="section"><h2>分析维度</h2><div class="grid" style="margin-top:10px"><div class="card"><div class="metric-label">政治稳定性</div><div class="sub">制度、选举、政策连续性</div></div><div class="card"><div class="metric-label">宏观经济</div><div class="sub">增长、通胀、财政与就业</div></div><div class="card"><div class="metric-label">外部脆弱性</div><div class="sub">汇率、债务、贸易依赖</div></div><div class="card"><div class="metric-label">市场敏感度</div><div class="sub">股债汇、大宗商品传导</div></div></div></div>
+</section>
+<section class="view" id="view-scenarios">
+  <div class="section-head"><div><h2>情景推演实验室</h2><div class="sub">调整假设，查看示例影响路径</div></div></div>
+  <div class="card">
+    <label class="label" for="scenario">选择假设情景</label><select class="field" id="scenario"><option value="energy">能源供应冲击</option><option value="rates">主要央行意外加息</option><option value="trade">全球贸易摩擦升级</option><option value="tech">关键科技供应链中断</option></select>
+    <div style="height:14px"></div><label class="label" for="severity">冲击强度：<b id="severityText">中等</b></label><input id="severity" type="range" min="1" max="5" value="3" style="width:100%;accent-color:#51d5e8" oninput="document.getElementById('severityText').textContent=['','很低','偏低','中等','偏高','很高'][this.value]">
+    <div style="height:14px"></div><button class="btn primary" onclick="runScenario()">运行示例推演</button>
+  </div>
+  <div class="section" id="scenarioResult"><div class="empty">选择情景和强度，然后运行推演。</div></div>
+  <div class="demo-note">这是规则化的交互演示，不是经过训练、验证或校准的预测模型。真实版需要历史数据、假设检验和模型评估。</div>
+</section>
+<section class="view" id="view-watch">
+  <div class="section-head"><div><h2>风险观察台</h2><div class="sub">本机保存的观察清单与预测记录</div></div></div>
+  <div class="card"><h3 style="font-size:13px;margin:0 0 8px">添加观察事项</h3><input id="watchInput" class="field" placeholder="输入你想持续关注的事件…"><button class="btn primary" style="margin-top:9px" onclick="addWatch()">加入观察清单</button></div>
+  <div class="section"><div class="section-head"><h2>我的观察清单</h2><button class="btn" onclick="clearWatches()">清空</button></div><div class="list" id="watchList"></div></div>
+  <div class="section"><div class="section-head"><h2>本机操作记录</h2><button class="btn" onclick="clearHistory()">清除记录</button></div><div class="list" id="historyList"></div></div>
+  <div class="demo-note">清单和操作记录只保存在当前浏览器设备中，尚未实现账号登录或跨设备同步。请勿在此输入密码、账户号码等敏感信息。</div>
+</section>
+<div class="foot">WORLDSCOPE AI 2.0 · PREVIEW BUILD<br>演示数据不构成投资、法律或政策建议。正式预测须展示来源、时间戳、不确定性与历史检验结果。</div>
+</main></div>
+<nav class="bottom"><div class="nav">
+<button class="active" data-view="home" onclick="switchView('home')"><span>⌂</span>总览</button>
+<button data-view="events" onclick="switchView('events')"><span>◈</span>事件</button>
+<button data-view="countries" onclick="switchView('countries')"><span>◎</span>国家</button>
+<button data-view="scenarios" onclick="switchView('scenarios')"><span>⌁</span>推演</button>
+<button data-view="watch" onclick="switchView('watch')"><span>☆</span>观察台</button>
+</div></nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead"><b id="modalTitle">说明</b><button class="close" onclick="closeModal()">关闭</button></div><div id="modalBody" class="notice"></div></div></div>
+<script>
+const events=[
+ {id:1,title:"主要经济体贸易政策变化",cat:"地缘政治",region:"全球",p:42,level:"中",desc:"关注政策公告、关税措施、谈判进展及供应链替代迹象。"},
+ {id:2,title:"国际能源供应扰动风险",cat:"能源",region:"欧洲 / 中东",p:36,level:"中",desc:"关注运输通道、产量调整、库存与能源价格波动。"},
+ {id:3,title:"主要央行政策路径分化",cat:"宏观经济",region:"全球",p:58,level:"高",desc:"关注通胀、就业、政策会议与利率预期变化。"},
+ {id:4,title:"关键科技供应链限制升级",cat:"科技",region:"亚太 / 北美",p:29,level:"低",desc:"关注出口管制、企业公告、产能布局和替代供应。"},
+ {id:5,title:"新兴市场汇率压力上升",cat:"宏观经济",region:"新兴市场",p:33,level:"中",desc:"关注外汇储备、资本流动、美元融资与经常账户。"},
+ {id:6,title:"区域安全局势出现新变化",cat:"地缘政治",region:"多个区域",p:24,level:"低",desc:"关注官方通报、外交沟通、人道与安全指标。"}
+];
+const countries=[
+ ["🇺🇸","美国","宏观、财政、货币政策与全球金融条件"],
+ ["🇨🇳","中国","增长、产业政策、贸易与供应链"],
+ ["🇪🇺","欧盟","能源、产业竞争力、财政与政策协调"],
+ ["🇯🇵","日本","货币政策、汇率、债务与贸易"],
+ ["🇩🇪","德国","制造业、能源、出口与财政"],
+ ["🇮🇳","印度","增长、人口、基础设施与外部平衡"],
+ ["🇬🇧","英国","通胀、财政、金融服务与贸易"],
+ ["🇧🇷","巴西","大宗商品、财政、汇率与政治"],
+ ["🇷🇺","俄罗斯","能源、贸易限制与财政结构"],
+ ["🇸🇦","沙特阿拉伯","能源政策、投资与区域局势"],
+ ["🇰🇷","韩国","半导体、出口、汇率与贸易"],
+ ["🇹🇼","台湾地区","半导体供应链、贸易与区域风险"]
+];
+function switchView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});log('打开'+({home:'总览',events:'事件',countries:'国家档案',scenarios:'情景推演',watch:'观察台'}[name]));}
+function eventCard(e){return `<div class="rowcard"><div class="event"><div class="event-mark">◈</div><div style="flex:1;min-width:0"><h3>${e.title}</h3><p>${e.region} · ${e.cat}<br>${e.desc}</p><div style="margin-top:8px"><span class="tag ${e.level==='高'?'high':e.level==='中'?'mid':''}">${e.level}关注（示例）</span></div></div><div class="prob">${e.p}%<span>模拟概率</span></div></div></div>`}
+function renderEvents(){let q=(document.getElementById('eventSearch')?.value||'').trim().toLowerCase(),c=document.getElementById('eventCategory')?.value||'全部';let arr=events.filter(e=>(c==='全部'||e.cat===c)&&(`${e.title}${e.region}${e.cat}`.toLowerCase().includes(q)));document.getElementById('allEvents').innerHTML=arr.length?arr.map(eventCard).join(''):'<div class="empty">没有找到匹配事件。</div>'}
+function renderCountries(){let q=(document.getElementById('countrySearch')?.value||'').toLowerCase();document.getElementById('countryGrid').innerHTML=countries.filter(c=>(c[1]+c[2]).toLowerCase().includes(q)).map(c=>`<div class="country"><strong>示例档案</strong><b>${c[0]} ${c[1]}</b><small>${c[2]}</small></div>`).join('')}
+function runScenario(){let k=document.getElementById('scenario').value,s=+document.getElementById('severity').value;let data={energy:['能源供应扰动','能源价格与运输成本可能承压','通胀预期与企业成本可能上行','进口依赖较高经济体可能更敏感'],rates:['主要央行意外加息','融资成本与债券收益率可能上行','汇率和风险资产估值可能重新定价','高债务及外部融资依赖经济体可能更敏感'],trade:['全球贸易摩擦升级','贸易成本与供应链不确定性可能上升','出口企业利润和资本开支可能承压','贸易依赖较高经济体可能更敏感'],tech:['关键科技供应链中断','关键零部件交付与库存可能受影响','相关行业投资和产品周期可能延后','供应来源集中行业可能更敏感']}[k];let intensity=['','很低','偏低','中等','偏高','很高'][s];document.getElementById('scenarioResult').innerHTML=`<div class="card"><div class="eyebrow">SCENARIO OUTPUT · DEMO</div><h3 style="margin:8px 0 5px;font-size:16px">${data[0]} · ${intensity}冲击</h3><div class="list" style="margin-top:12px">${data.slice(1).map((x,i)=>`<div class="rowcard"><span class="tag">影响路径 ${i+1}</span><p>${x}</p></div>`).join('')}</div><p class="notice">结果仅为定性示例，未使用实时数据或统计模型。</p></div>`;log('运行情景推演：'+data[0]+'（'+intensity+'）')}
+function getStore(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
+function setStore(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function addWatch(){let v=document.getElementById('watchInput').value.trim();if(!v)return;let a=getStore('ws_watches');a.unshift({text:v,time:new Date().toLocaleString()});setStore('ws_watches',a);document.getElementById('watchInput').value='';renderWatch();log('添加观察事项')}
+function renderWatch(){let a=getStore('ws_watches');document.getElementById('watchList').innerHTML=a.length?a.map((x,i)=>`<div class="rowcard"><div class="rowtop"><b style="font-size:12px;flex:1">${escapeHtml(x.text)}</b><button class="close" onclick="removeWatch(${i})">删除</button></div><p>${x.time}</p></div>`).join(''):'<div class="empty">还没有观察事项。你可以添加想持续关注的主题。</div>';let h=getStore('ws_history');document.getElementById('historyList').innerHTML=h.length?h.slice(0,15).map(x=>`<div class="rowcard"><p>${escapeHtml(x.text)}</p><p>${x.time}</p></div>`).join(''):'<div class="empty">暂无操作记录。</div>'}
+function removeWatch(i){let a=getStore('ws_watches');a.splice(i,1);setStore('ws_watches',a);renderWatch()}
+function clearWatches(){if(confirm('确定清空观察清单？')){setStore('ws_watches',[]);renderWatch()}}
+function clearHistory(){if(confirm('确定清除本机操作记录？')){setStore('ws_history',[]);renderWatch()}}
+function log(t){let h=getStore('ws_history');h.unshift({text:t,time:new Date().toLocaleString()});setStore('ws_history',h.slice(0,40));if(document.getElementById('view-watch').classList.contains('active'))renderWatch()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(type){document.getElementById('modalTitle').textContent='关于 WorldScope AI 2.0';document.getElementById('modalBody').innerHTML='WorldScope AI 2.0 是全球事件与风险分析平台的前端预览。当前包包含响应式界面、事件筛选、国家档案浏览、情景交互、观察清单和本机操作记录。<br><br><b>当前未实现：</b>实时新闻与行情抓取、AI 推理服务、用户账号、云端同步、真实概率模型、历史回测和推送通知。<br><br>请勿将演示概率作为投资或决策依据。正式版需要安全的后端、数据来源、模型验证及隐私保护。';document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.querySelectorAll('#range button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#range button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('riskMetric').innerHTML=({30:'64.8',90:'61.2',180:'58.7',365:'55.4'}[b.dataset.days])+'<small>/100</small>';log('切换'+b.dataset.days+'天展示区间（演示）')}));
+document.getElementById('homeEvents').innerHTML=events.slice(0,3).map(eventCard).join('');renderEvents();renderCountries();renderWatch();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
